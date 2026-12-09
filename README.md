@@ -8,13 +8,13 @@ Project ini merupakan kelanjutan base project Praktikum 10. Seluruh project lama
 - Browser dan Visual Studio Code.
 
 ## 2. Instalasi
-1. Ekstrak folder `Lab10Web` ke `C:/xampp/htdocs/`.
+1. taruh folder `branch praktikum-11` ke `C:/xampp/htdocs/`.
 2. Jalankan Apache dan MySQL dari XAMPP.
 3. Buka phpMyAdmin, jalankan `database/schema_praktikum10.sql` terlebih dahulu.
 4. Setelah itu, pilih database `latihan_oop` dan jalankan `database/schema_praktikum11.sql` **satu kali saja**. Script ini menambahkan `password_hash` dan `role` ke tabel `users` yang sudah ada.
 5. Periksa `config.php`. Konfigurasi bawaan XAMPP: host `localhost`, user `root`, password kosong. Database barang adalah `latihan1`; database artikel, kategori, dan autentikasi adalah `latihan_oop`.
 6. Pastikan Apache mengaktifkan `mod_rewrite` dan konfigurasi direktori mengizinkan `.htaccess` (`AllowOverride All`). `.htaccess` memakai `RewriteBase /Lab10Web/`.
-7. Buka `http://localhost/Lab10Web/`.
+7. Buka `http://localhost/branch praktikum-11/`.
 
 Jika nama folder diubah, sesuaikan `RewriteBase` di `.htaccess`. URL dibuat otomatis mengikuti nama folder project.
 
@@ -85,12 +85,12 @@ Semua route di bawah dapat dibuka menggunakan URL rewrite. Format panjang `index
 Route yang tidak ada di whitelist, misalnya `/admin/rahasia`, harus menghasilkan HTTP 404.
 
 Contoh URL panjang untuk pengujian tanpa URL rewrite:
-- `http://localhost/Lab10Web/index.php?page=auth/register`
-- `http://localhost/Lab10Web/index.php?page=auth/login`
-- `http://localhost/Lab10Web/index.php?page=dashboard/index`
-- `http://localhost/Lab10Web/index.php?page=profile/index`
-- `http://localhost/Lab10Web/index.php?page=artikel/index`
-- `http://localhost/Lab10Web/index.php?page=admin/kelola`
+- `http://localhost/branch praktikum-11/index.php?page=auth/register`
+- `http://localhost/branch praktikum-11/index.php?page=auth/login`
+- `http://localhost/branch praktikum-11/index.php?page=dashboard/index`
+- `http://localhost/branch praktikum-11/index.php?page=profile/index`
+- `http://localhost/branch praktikum-11/index.php?page=artikel/index`
+- `http://localhost/branch praktikum-11/index.php?page=admin/kelola`
 
 ## 6. Alur autentikasi dan keamanan
 1. Registrasi memvalidasi nama, email, panjang password minimal 8 karakter, dan konfirmasi password.
@@ -135,16 +135,13 @@ Periksa phpMyAdmin pada `latihan_oop.users`. Kolom `password_hash` harus berisi 
 
 ## 8. Screenshot laporan
 Sertakan screenshot:
-1. Struktur direktori project.
-2. Form registrasi.
-3. Data tabel `users` yang menunjukkan `password_hash` (jangan tampilkan password asli).
-4. Form login dan hasil login berhasil.
-5. Dashboard pengguna.
-6. Halaman profil.
-7. Hasil logout dan akses dashboard tanpa login.
-8. Pengujian akses role user (403) dan admin.
-9. Route tidak terdaftar (404).
-10. Bukti CRUD Praktikum 10 tetap berjalan.
+1. Form registrasi.![alt text](<screenshot/Screenshot 2026-12-08 193113.png>)
+2. Form login dan hasil login berhasil.![alt text](<screenshot/Screenshot 2026-12-08 192620.png>)
+3. Dashboard pengguna.![alt text](<screenshot/Screenshot 2026-12-08 193916.png>)
+4. Halaman profil. ![alt text](<screenshot/Screenshot 2026-12-08 193140.png>).
+5. Hasil logout dan akses dashboard tanpa login.![alt text](<screenshot/Screenshot 2026-12-08 200648.png>)
+6. Pengujian akses role user (403) dan admin.![alt text](<screenshot/Screenshot 2026-12-08 194458.png>)
+
 
 ## 9. Kendala umum dan solusi
 - **Class Auth not found:** pastikan `require_once __DIR__ . '/class/Auth.php';` ada di `index.php` sebelum template dipanggil.
