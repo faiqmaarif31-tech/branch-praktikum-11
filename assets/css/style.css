@@ -1,0 +1,57 @@
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    color: #263238;
+}
+.container {
+    max-width: 1100px;
+    margin: 30px auto;
+    background: #fff;
+    padding: 24px;
+}
+header, footer { padding: 16px; background: #eaf2f8; }
+header h1 { margin: 0 0 8px; font-size: 28px; border: 0; padding: 0; }
+header p { margin: 0; }
+nav { display: flex; flex-wrap: wrap; gap: 16px; padding: 14px 0; }
+nav a { color: #145a86; text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+main { min-height: 220px; padding: 16px 0; }
+footer { text-align: center; font-size: 14px; }
+h1 { font-size: 28px; border-bottom: 1px solid #ddd; padding-bottom: 10px; }
+h2 { color: #263238; }
+.main { margin-top: 20px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+th { background-color: #f2f2f2; }
+td img { width: 80px; height: auto; object-fit: contain; }
+a { color: #145a86; }
+.main > a, .button {
+    display: inline-block; margin: 0 0 15px; padding: 7px 10px;
+    background: #337ab7; color: white; text-decoration: none; border-radius: 2px;
+}
+td a { text-decoration: none; margin-right: 8px; }
+td a:hover { text-decoration: underline; }
+.input { margin-bottom: 12px; }
+.input label { display: inline-block; width: 120px; }
+.input input, .input select {
+    padding: 6px; width: min(260px, 100%); border: 1px solid #ccc;
+}
+.submit input, button {
+    background: #337ab7; color: white; border: 0; padding: 7px 15px; cursor: pointer;
+}
+.submit input:hover, button:hover { background: #286090; }
+.action-delete { background: #b52b27; }
+.message { padding: 10px 12px; margin: 12px 0; background: #eaf2f8; border-left: 4px solid #337ab7; }
+.error { color: #a94442; }
+.form-actions { display: flex; gap: 10px; align-items: center; }
+@media (max-width: 700px) {
+    .container { width: 96%; margin: 10px auto; padding: 14px; overflow-x: auto; }
+    table { min-width: 720px; }
+    .input label { display: block; width: auto; margin-bottom: 5px; }
+}
+
+/* Tambahan layout Praktikum 10 */
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:22px;align-items:start}.sidebar{display:flex;flex-direction:column;gap:8px}.sidebar a{display:block;padding:9px 12px;background:#eef4fa;border-radius:5px;text-decoration:none;color:#17466f}.sidebar a:hover{background:#dceaf7}.inline{display:inline}label{display:block;margin:10px 0 5px}input,select,textarea{max-width:100%;padding:8px;border:1px solid #bbb;border-radius:4px}button,.button{display:inline-block;padding:8px 13px;border:0;border-radius:4px;background:#1769aa;color:#fff;text-decoration:none;cursor:pointer}.form-table{width:100%;max-width:760px}.form-table td{padding:7px;vertical-align:top}.choice{display:inline-block;margin-right:12px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.cards>div{padding:15px;border:1px solid #ddd;border-radius:7px;background:#fff}@media(max-width:700px){.layout{grid-template-columns:1fr}.sidebar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
+.auth-card{max-width:520px;padding:20px;border:1px solid #d8e0e8;border-radius:8px;background:#fbfdff}.auth-card input{display:block;width:100%;margin-bottom:12px}.auth-card button{margin-top:8px}.auth-card p{line-height:1.5}.sidebar a{font-size:14px}.message{color:#245b2a;background:#edf8ed;border-left-color:#3b8b45}

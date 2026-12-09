@@ -1,0 +1,6 @@
+<?php
+function h($v): string { return htmlspecialchars((string)$v,ENT_QUOTES,'UTF-8'); }
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') { header('Location: form_input.php'); exit; }
+$nama=trim((string)($_POST['nama']??'')); $email=trim((string)($_POST['email']??''));
+$errors=[]; if($nama==='')$errors[]='Nama wajib diisi.'; if(!filter_var($email,FILTER_VALIDATE_EMAIL))$errors[]='Email tidak valid.';
+?><!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><title>Hasil Form</title><link rel="stylesheet" href="assets/css/style.css"></head><body><div class="container"><h1>Hasil Pengiriman Form</h1><?php if($errors): ?><ul><?php foreach($errors as $error): ?><li><?=h($error)?></li><?php endforeach; ?></ul><?php else: ?><p>Data berhasil diterima.</p><table><tr><th>Nama</th><td><?=h($nama)?></td></tr><tr><th>Email</th><td><?=h($email)?></td></tr><tr><th>Tanggal Lahir</th><td><?=h($_POST['tanggal_lahir']??'')?></td></tr><tr><th>Jenis Kelamin</th><td><?=h($_POST['jenis_kelamin']??'')?></td></tr><tr><th>Agama</th><td><?=h($_POST['agama']??'')?></td></tr><tr><th>Hobi</th><td><?=h(implode(', ',array_map('strval',$_POST['hobi']??[])))?></td></tr><tr><th>Alamat</th><td><?=nl2br(h($_POST['alamat']??''))?></td></tr></table><?php endif; ?><p><a href="form_input.php">Kembali ke form</a></p></div></body></html>

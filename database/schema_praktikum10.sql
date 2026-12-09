@@ -1,0 +1,30 @@
+-- Jalankan seluruh script ini di phpMyAdmin.
+CREATE DATABASE IF NOT EXISTS latihan1 CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE latihan1;
+CREATE TABLE IF NOT EXISTS data_barang (
+ id_barang INT AUTO_INCREMENT PRIMARY KEY,
+ kategori VARCHAR(30), nama VARCHAR(100), gambar VARCHAR(255),
+ harga_beli DECIMAL(12,0), harga_jual DECIMAL(12,0), stok INT
+);
+
+CREATE DATABASE IF NOT EXISTS latihan_oop CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE latihan_oop;
+CREATE TABLE IF NOT EXISTS users (
+ id INT AUTO_INCREMENT PRIMARY KEY,
+ nama VARCHAR(100) NOT NULL,
+ email VARCHAR(120) NOT NULL UNIQUE
+);
+CREATE TABLE IF NOT EXISTS artikel (
+ id INT AUTO_INCREMENT PRIMARY KEY,
+ judul VARCHAR(200) NOT NULL,
+ kategori_id INT NULL,
+ status VARCHAR(30) NOT NULL DEFAULT 'Draft',
+ tag VARCHAR(255) NULL,
+ isi TEXT NOT NULL,
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE IF NOT EXISTS kategori (
+ id INT AUTO_INCREMENT PRIMARY KEY,
+ nama VARCHAR(100) NOT NULL UNIQUE
+);
+INSERT IGNORE INTO kategori (id,nama) VALUES (1,'Teknologi'),(2,'Pendidikan'),(3,'Umum');
